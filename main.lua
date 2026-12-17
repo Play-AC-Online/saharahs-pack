@@ -1,6 +1,5 @@
 -- Saharah's Pack: trade carpets with Saharah, read the letter she sends, and
--- wear her old pack. D-pad left and right switch tools while it is on. D-pad
--- up in the Able Sisters' shop paints it.
+-- wear her old pack. D-pad up in the Able Sisters' shop paints it.
 
 local PAINT_PRICE = 350 -- what Mabel asks for a design
 
@@ -78,36 +77,6 @@ on("letter_read", function(e)
   end
 end)
 
---------------------------------------------------------- switching tools
-
-local ORDER = { "shovel", "net", "rod", "axe", "umbrella" }
-
-local function switch_tool(step)
-  local in_hand = game.player().tool
-  local have = {}
-  if in_hand then have[in_hand] = true end
-  for _, item in ipairs(game.pockets()) do
-    if item.tool then have[item.tool] = true end
-  end
-
-  local tools, current = {}, 0
-  for _, tool in ipairs(ORDER) do
-    if have[tool] then
-      tools[#tools + 1] = tool
-      if tool == in_hand then current = #tools end
-    end
-  end
-  if #tools == 0 then return end
-
-  -- Slot 0 is empty hands, so tools[0] is nil and puts the tool away.
-  local _, _, code = cmd.hold_tool(tools[(current + step) % (#tools + 1)])
-
-  -- No empty pocket to put it in: carry on to the other end.
-  if code == "command-no-room" then
-    cmd.hold_tool(step > 0 and tools[1] or tools[#tools])
-  end
-end
-
 ------------------------------------------------------------- painting it
 
 local question, asking_for -- the open question's id, and its first design
@@ -154,12 +123,6 @@ on("button_pressed", function(e)
       local choices = { "Designs 1 to 4", "Designs 5 to 8", "Never mind" }
       if store.player.get("design") then table.insert(choices, 3, "Leather again") end
       ask("Paint your pack?", choices)
-    end
-  elseif not remote.version("playac.quick-tools") then -- it switches tools already
-    if e.button == "dpad_right" then
-      switch_tool(1)
-    elseif e.button == "dpad_left" then
-      switch_tool(-1)
     end
   end
 end)

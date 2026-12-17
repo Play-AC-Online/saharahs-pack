@@ -22,16 +22,13 @@ A change to the setting is used from the next time the game starts.
 
 **Wearing it**
 
-- **D-pad right** takes out the next tool you carry, **D-pad left** the previous
-  one. Going past either end puts the tool away. With the Quick Tools mod on,
-  that mod does this.
 - **D-pad up in the Able Sisters' shop** paints the pack with one of your eight
   designs for 350 Bells. To clear it, press D-pad up there again and pick
   "Leather again", which is free.
 
-On a keyboard the D-pad is I, J and L unless you changed it in Controls.
+On a keyboard D-pad up is I unless you changed it in Controls.
 
-The pack carries no items: your tools stay in your pockets. Only you see it.
+The pack carries no items. Only you see it.
 Turn the mod off and the pack is gone, with nothing left in your town but
 Saharah's letter.
 

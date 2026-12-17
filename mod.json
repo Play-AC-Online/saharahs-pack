@@ -4,11 +4,18 @@
   "id": "playac.saharahs-pack",
   "name": "Saharah's Pack",
   "version": "1.0.0",
-  "authors": ["Play AC Online"],
-  "description": "Trade carpets with Saharah and she mails you her old pack. Wear it on your back, switch tools with D-pad left and right, and have one of your designs painted on it at the Able Sisters.",
-  "tags": ["quality-of-life", "scripts"],
+  "authors": [
+    "Play AC Online"
+  ],
+  "description": "Trade carpets with Saharah and she mails you her old pack. Wear it on your back, and have one of your designs painted on it at the Able Sisters.",
+  "tags": [
+    "quality-of-life",
+    "scripts"
+  ],
   "scope": "client",
-  "content": { "letters": "letters.json" },
+  "content": {
+    "letters": "letters.json"
+  },
   "scripts": {
     "main": "main.lua",
     "events": [
@@ -20,15 +27,24 @@
       "command_finished"
     ]
   },
-  "permissions": ["set_back", "hold_tool", "send_letter", "show_line", "ask", "take_bells"],
-  "optional_depends": { "playac.quick-tools": "*" },
+  "permissions": [
+    "set_back",
+    "send_letter",
+    "show_line",
+    "ask",
+    "take_bells"
+  ],
   "settings": [
     {
       "name": "wear_pack",
       "type": "choice",
       "label": "Wear the pack",
       "description": "Letter: once Saharah mails it, and her letter takes it off and puts it on. Always: from the start, without meeting her. Never: the pack stays off.",
-      "choices": ["letter", "always", "never"],
+      "choices": [
+        "letter",
+        "always",
+        "never"
+      ],
       "default": "letter"
     }
   ],
