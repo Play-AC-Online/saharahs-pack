@@ -3,6 +3,10 @@
 A mod for [Play AC Online](https://playaconline.com) that puts Saharah's old
 pack on your back.
 
+| On your back | At the Able Sisters |
+| --- | --- |
+| ![The leather pack on the player's back, with a brass buckle and a red woven band](.playac/screenshots/1.jpg) | ![The menu for painting the pack: Designs 1 to 4, Designs 5 to 8, Leather again, Never mind](.playac/screenshots/2.jpg) |
+
 **Getting it.** Trade carpets with Saharah when she visits your town: one of
 your carpets and some Bells for one of hers. A letter from her arrives in your
 mailbox. Read it, and the pack is on.
