@@ -1,0 +1,12 @@
+{
+  "letters": [
+    {
+      "id": "pack",
+      "header": "Dear {player},",
+      "body": "The carpet you took was my heaviest. I walk lighter now, so I send you my old pack. Wear it, and any tool is quick to your hand. The sisters who sew could paint it.",
+      "footer": "Saharah, on the road",
+      "sender": "Saharah",
+      "paper": 20
+    }
+  ]
+}
