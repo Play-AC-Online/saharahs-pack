@@ -14,7 +14,7 @@ pack" in the mod's settings.
   one. Going past either end puts the tool away. With the Quick Tools mod on,
   that mod does this.
 - **D-pad up in the Able Sisters' shop** paints the pack with one of your eight
-  designs for 350 Bells. Going back to plain is free.
+  designs for 350 Bells. Going back to leather is free.
 
 On a keyboard the D-pad is I, J and L unless you changed it in Controls.
 

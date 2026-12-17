@@ -119,7 +119,7 @@ on("button_pressed", function(e)
   if not has_pack_on() then return end
   if e.button == "dpad_up" then
     if game.place().name == "able_sisters" and store.player.get("pack") then
-      ask("Paint your pack?", { "Designs 1 to 4", "Designs 5 to 8", "Plain again", "Never mind" })
+      ask("Paint your pack?", { "Designs 1 to 4", "Designs 5 to 8", "Leather again", "Never mind" })
     end
   elseif not remote.version("playac.quick-tools") then -- it switches tools already
     if e.button == "dpad_right" then
