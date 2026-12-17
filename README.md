@@ -5,8 +5,16 @@ pack on your back.
 
 **Getting it.** Trade carpets with Saharah when she visits your town: one of
 your carpets and some Bells for one of hers. A letter from her arrives in your
-mailbox. Read it, and the pack is on. To skip the wait, turn on "Start with the
-pack" in the mod's settings.
+mailbox. Read it, and the pack is on.
+
+**Taking it off.** Read her letter again, and once more to put it back on. Or
+use the mod's "Wear the pack" setting:
+
+- **letter**: the pack comes with Saharah's letter, as above.
+- **always**: the pack is on from the start, without meeting her.
+- **never**: the pack stays off.
+
+A change to the setting is used from the next time the game starts.
 
 **Wearing it**
 

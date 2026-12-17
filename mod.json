@@ -24,10 +24,12 @@
   "optional_depends": { "playac.quick-tools": "*" },
   "settings": [
     {
-      "name": "start_with_pack",
-      "type": "bool",
-      "label": "Start with the pack, without meeting Saharah",
-      "default": false
+      "name": "wear_pack",
+      "type": "choice",
+      "label": "Wear the pack",
+      "description": "Letter: once Saharah mails it, and her letter takes it off and puts it on. Always: from the start, without meeting her. Never: the pack stays off.",
+      "choices": ["letter", "always", "never"],
+      "default": "letter"
     }
   ],
   "assets_original": true

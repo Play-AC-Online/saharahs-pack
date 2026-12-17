@@ -19,15 +19,30 @@ local function wear()
   end
 end
 
--- The game forgets the pack when it restarts. store.player is empty away from
--- home, and nothing is set then, so the pack stays as it was.
-on("scene_entered", function(e)
-  if settings.get("start_with_pack") and not has_pack_on() then
-    store.player.set("pack", true)
-  end
-  if store.player.get("pack") then wear() end
+-- What a player has is kept in their own town. On a visit and in The City
+-- store.player is empty, so nothing changes there: the pack stays as it was.
+local function at_home()
+  local town = store.town()
+  return town ~= nil and town:sub(1, 2) ~= "v:"
+end
 
-  if e.name == "able_sisters" and store.player.get("pack") and not store.player.get("told_paint") then
+-- The game forgets the pack when it restarts, so this runs in every scene.
+local function dress()
+  local choice = settings.get("wear_pack")
+  local on = choice == "always"
+  if choice == "letter" then on = store.player.get("pack") and not store.player.get("off") end
+  if on then
+    wear()
+  else
+    cmd.set_back(nil)
+    wearer = nil
+  end
+end
+
+on("scene_entered", function(e)
+  if not at_home() then return end
+  dress()
+  if e.name == "able_sisters" and has_pack_on() and not store.player.get("told_paint") then
     store.player.set("told_paint", true)
     cmd.show_line("Press up on the D-pad in here to have your pack painted.")
   end
@@ -35,18 +50,32 @@ end)
 
 --------------------------------------------------------------- getting it
 
--- Her trade is a carpet of yours and some Bells for one of hers.
+-- Her trade is a carpet of yours and some Bells for one of hers. One letter a
+-- visit: if it is lost unread, trading on her next visit sends another.
 on("item_bought", function(e)
-  if e.shop == "saharah" and not store.player.get("pack") then
-    cmd.send_letter({ template = "pack" })
+  if e.shop ~= "saharah" or not at_home() or store.player.get("pack") then return end
+  if store.player.get("mailed") == game.day_number() then return end
+  if cmd.send_letter({ template = "pack" }) then
+    store.player.set("mailed", game.day_number())
   end
 end)
 
+-- Her letter puts the pack on, and each reading after that changes it over.
 on("letter_read", function(e)
-  if e.letter ~= "playac.saharahs-pack:pack" or store.player.get("pack") then return end
+  if e.letter ~= "playac.saharahs-pack:pack" or not at_home() then return end
+  local first = not store.player.get("pack")
   store.player.set("pack", true)
-  wear()
-  cmd.show_line("You put on Saharah's old pack!")
+  if settings.get("wear_pack") ~= "letter" then return end
+
+  store.player.set("off", not first and not store.player.get("off"))
+  dress()
+  if first then
+    cmd.show_line("You put on Saharah's old pack! Read her letter again to take it off.")
+  elseif has_pack_on() then
+    cmd.show_line("You put on Saharah's old pack.")
+  else
+    cmd.show_line("You took off Saharah's old pack.")
+  end
 end)
 
 --------------------------------------------------------- switching tools
@@ -108,7 +137,9 @@ on("question_answered", function(e)
 end)
 
 on("command_finished", function(e)
-  if e.command == "take_bells" and e.id == payment and e.ok then
+  if e.command == "send_letter" and not e.ok then
+    store.player.set("mailed", nil) -- it never left, so her next trade tries again
+  elseif e.command == "take_bells" and e.id == payment and e.ok then
     store.player.set("design", design)
     wear()
   end
@@ -119,7 +150,7 @@ end)
 on("button_pressed", function(e)
   if not has_pack_on() then return end
   if e.button == "dpad_up" then
-    if game.place().name == "able_sisters" and store.player.get("pack") then
+    if game.place().name == "able_sisters" and at_home() then
       local choices = { "Designs 1 to 4", "Designs 5 to 8", "Never mind" }
       if store.player.get("design") then table.insert(choices, 3, "Leather again") end
       ask("Paint your pack?", choices)
