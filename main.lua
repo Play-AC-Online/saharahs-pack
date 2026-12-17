@@ -100,9 +100,10 @@ on("question_answered", function(e)
     local choices = {}
     for i = 1, 4 do choices[i] = "Design " .. first + i - 1 end
     ask("Which of your designs?", choices, first)
-  elseif e.choice == 3 then
+  elseif e.choice == 3 and store.player.get("design") then
     store.player.set("design", nil)
     wear()
+    cmd.show_line("Your pack is plain leather again.")
   end
 end)
 
@@ -119,7 +120,9 @@ on("button_pressed", function(e)
   if not has_pack_on() then return end
   if e.button == "dpad_up" then
     if game.place().name == "able_sisters" and store.player.get("pack") then
-      ask("Paint your pack?", { "Designs 1 to 4", "Designs 5 to 8", "Leather again", "Never mind" })
+      local choices = { "Designs 1 to 4", "Designs 5 to 8", "Never mind" }
+      if store.player.get("design") then table.insert(choices, 3, "Leather again") end
+      ask("Paint your pack?", choices)
     end
   elseif not remote.version("playac.quick-tools") then -- it switches tools already
     if e.button == "dpad_right" then
