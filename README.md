@@ -33,4 +33,5 @@ Saharah's letter.
 
 It is a Just you mod, so friends you visit don't need it.
 
-Needs mod API 1.4.
+Needs mod API 1.4, which comes with the game's next update. Until then the game
+refuses the mod.
